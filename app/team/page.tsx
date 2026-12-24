@@ -1,6 +1,16 @@
-import { ArrowUpRight, Network, Sparkles, Target, UsersRound } from 'lucide-react'
+import { ArrowUpRight, Network, Sparkles, Target } from 'lucide-react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PageIntro, Reveal, SectionTitle, SiteShell } from '@/components/site-shell'
+import { TeamOrgChart } from '@/components/team-org-chart'
+import './team.css'
+
+export const metadata: Metadata = {
+  title: 'Team & Organisation Structure',
+  description: 'Meet the Eveth Labs Tech team: engineers, developers, and researchers organised into leadership, Business & Operations, and Technology & Engineering.',
+  alternates: { canonical: '/team' },
+  openGraph: { title: 'Team & Organisation Structure | Eveth Labs Tech', description: 'Engineers, developers, and researchers organised to design, build, and deliver dependable systems.', url: '/team' },
+}
 
 const disciplines = [
   { icon: Network, eyebrow: 'Systems', title: 'Engineering & architecture', copy: 'We design resilient platforms, intelligent infrastructure, and digital systems that turn complex constraints into useful public and organizational value.' },
@@ -12,12 +22,12 @@ const principles = ['Curiosity before certainty', 'Evidence before noise', 'Acce
 
 export default function TeamPage() {
   return <SiteShell><main className="content-page team-page">
-    <PageIntro eyebrow="The people" title="Small team. Wide aperture." body="Eveth Labs Tech is a Tanzania-founded, mission-led engineering laboratory. We bring together technical practice, applied research, social purpose, and the next generation of builders." />
+    <PageIntro eyebrow="The people" title="Small team. Wide aperture." body="Eveth Labs Tech is a Tanzania-founded, mission-led engineering laboratory run by a team of engineers, developers, and researchers. We bring technical practice, applied research, social purpose, and the next generation of builders together." />
 
-    <Reveal><section className="team-founder glass-card">
-      <div className="team-founder-visual"><div className="team-orbit"><span /><span /><span /></div><p className="eyebrow">01 / Founder-led laboratory</p><p className="team-coordinate">06°10′S · 39°12′E<br />Zanzibar / connected globally</p></div>
-      <div className="team-founder-copy"><p className="eyebrow">Founder & lead system architect</p><h2>Victor Gervas Mmanda</h2><p className="team-role">Computer scientist · Researcher · Builder</p><p className="team-body">Victor founded Eveth Labs Tech to create the kind of environment he wanted to see: a place where difficult technical work can serve real people, where research can move beyond the page, and where emerging talent can gain meaningful proximity to ambitious problems.</p><p className="team-body">His work spans enterprise systems, AI, blockchain, geospatial intelligence, computational research, and digital infrastructure. The common thread is not a single technology—it is the belief that careful engineering can widen opportunity.</p><div className="mt-7 flex flex-wrap gap-2"><span className="tag">Systems architecture</span><span className="tag">Applied AI</span><span className="tag">Computational research</span><span className="tag">Digital identity</span></div><Link href="/contact" className="inline-link">Connect with the lab <ArrowUpRight aria-hidden="true" /></Link></div>
-    </section></Reveal>
+    <section className="team-structure">
+      <Reveal><SectionTitle eyebrow="01 / Organisation structure" title="Clear roles. Shared ownership." body="Leadership sets direction. Business & Operations keeps partnerships and delivery steady. Technology & Engineering designs and builds the systems. Select any member to read their profile." /></Reveal>
+      <Reveal><TeamOrgChart /></Reveal>
+    </section>
 
     <section className="section-wrap team-section"><Reveal><SectionTitle eyebrow="How the lab thinks" title="Different disciplines. One direction." body="Eveth Labs is intentionally small and interdisciplinary. We connect perspectives that are often separated—engineering, science, design, policy, and lived experience—so better questions can become better systems." /></Reveal><div className="team-discipline-grid">{disciplines.map(({ icon: Icon, eyebrow, title, copy }) => <Reveal key={title}><article className="team-discipline glass-card"><div className="feature-icon"><Icon aria-hidden="true" /></div><p className="eyebrow">{eyebrow}</p><h3>{title}</h3><p>{copy}</p></article></Reveal>)}</div></section>
 
